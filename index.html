@@ -93,6 +93,7 @@ header{
   padding-bottom:2px;border-bottom:1.5px solid transparent;transition:border-color .2s,color .2s;
 }
 .nav-links a:hover{color:var(--ameixa);border-bottom-color:var(--rosa);}
+.nav-links a.so-menu{display:none;}
 .btn-topo{
   background:var(--ameixa);color:var(--porcelana);text-decoration:none;
   padding:10px 20px;border-radius:100px;font-size:0.83rem;font-weight:600;
@@ -143,7 +144,7 @@ section{padding:96px 0;scroll-margin-top:78px;}
 }
 .hero-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:60px;align-items:center;position:relative;}
 .hero h1{
-  font-size:clamp(2.6rem,6vw,4.5rem);margin:20px 0 0;color:var(--porcelana);
+  font-size:clamp(2.4rem,5.1vw,3.85rem);margin:20px 0 0;color:var(--porcelana);max-width:15ch;
 }
 .hero h1 em{font-style:italic;color:var(--rosa);}
 .hero .lede{color:rgba(247,242,244,0.72);font-size:1.06rem;margin:22px 0 0;max-width:50ch;}
@@ -152,31 +153,39 @@ section{padding:96px 0;scroll-margin-top:78px;}
 .selo{display:flex;align-items:center;gap:9px;font-size:0.81rem;color:rgba(247,242,244,0.66);}
 .selo svg{width:17px;height:17px;stroke:var(--rosa);fill:none;stroke-width:1.7;flex-shrink:0;}
 
-/* ---------- cartão de pré-visualização ---------- */
-.cartao-preview{
-  background:linear-gradient(168deg,rgba(255,255,255,0.09),rgba(255,255,255,0.02));
-  border:1px solid var(--linha-noite);border-radius:var(--r-lg);
-  padding:24px;box-shadow:var(--sombra-alta);backdrop-filter:blur(6px);
+/* ---------- composição de fotos do topo ---------- */
+.hero-fotos{position:relative;padding:0 0 46px 34px;}
+.foto-grande{
+  margin:0;aspect-ratio:4/5;border-radius:30px;overflow:hidden;position:relative;
+  border:1px solid var(--linha-noite);box-shadow:var(--sombra-alta);background:var(--noite-2);
 }
-.cartao-preview .topo{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;
-  color:rgba(247,242,244,0.5);font-weight:600;margin-bottom:6px;
+.foto-grande .camada{object-position:center 38%;}
+.foto-pequena{
+  position:absolute;left:0;bottom:0;margin:0;width:44%;aspect-ratio:1;
+  border-radius:22px;overflow:hidden;border:6px solid var(--noite);
+  box-shadow:0 20px 46px -22px rgba(0,0,0,0.7);background:var(--noite-2);
 }
-.cartao-preview svg.peca{width:100%;height:auto;display:block;max-width:270px;margin:0 auto;}
-.mini-tipos{display:flex;gap:7px;margin-top:14px;}
-.mini-tipos button{
-  flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--linha-noite);
-  color:rgba(247,242,244,0.75);border-radius:100px;padding:8px 4px;cursor:pointer;
-  font-family:'Archivo',sans-serif;font-size:0.74rem;font-weight:600;transition:all .2s;
+.foto-pequena .camada{object-position:center 45%;}
+
+/* duas camadas empilhadas: a de baixo já carregou a próxima foto,
+   aí é só trocar a opacidade e ninguém vê a imagem "piscar" */
+.camada{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1s ease;
 }
-.mini-tipos button:hover{border-color:var(--rosa);color:var(--porcelana);}
-.mini-tipos button[aria-pressed="true"]{background:var(--rosa);color:var(--noite);border-color:var(--rosa);}
-.mini-cores{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;justify-content:center;}
-.mini-cores .amostra{width:26px;height:26px;}
-.cartao-preview .dica{
-  font-size:0.74rem;color:rgba(247,242,244,0.5);text-align:center;margin-top:14px;
+.camada.ativa{opacity:1;}
+.selo-nota{
+  position:absolute;right:18px;top:22px;z-index:2;
+  background:rgba(23,16,26,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(231,175,185,0.3);border-radius:18px;padding:13px 17px;text-align:center;
 }
+.selo-nota b{
+  font-family:'Bodoni Moda',serif;font-size:1.55rem;font-weight:500;color:var(--porcelana);
+  display:block;line-height:1;
+}
+.selo-nota .estrelas{margin:5px 0 3px;}
+.selo-nota .estrelas svg{width:12px;height:12px;}
+.selo-nota small{display:block;font-size:0.68rem;color:rgba(247,242,244,0.6);}
 
 /* ---------- amostras de cor ---------- */
 .amostras{display:flex;flex-wrap:wrap;gap:9px;}
@@ -190,7 +199,7 @@ section{padding:96px 0;scroll-margin-top:78px;}
   content:"";position:absolute;inset:-6px;border-radius:50%;
   border:2px solid var(--ameixa);
 }
-.escuro .amostra.escolhida::after,.cartao-preview .amostra.escolhida::after{border-color:var(--rosa);}
+.escuro .amostra.escolhida::after{border-color:var(--rosa);}
 
 /* ---------- modelos ---------- */
 .modelos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
@@ -530,7 +539,9 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
   section{padding:70px 0;}
   .carrossel-topo{flex-direction:column;align-items:flex-start;gap:18px;}
   .setas{display:none;}
-  .hero-grid,.pedido-grid,.sobre-grid{grid-template-columns:1fr;gap:44px;}
+  .hero-grid,.pedido-grid,.sobre-grid{grid-template-columns:1fr;gap:40px;}
+  .hero-fotos{order:-1;max-width:330px;margin:0 auto;padding:0 0 34px 26px;}
+  .foto-grande{aspect-ratio:1;}
   .painel-resumo{position:static;}
   .modelos,.passos,.duas-listas,.rodape-grid{grid-template-columns:1fr;}
   .galeria{grid-template-columns:repeat(2,1fr);}
@@ -541,12 +552,17 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
   }
   .nav-links.aberto{display:flex;}
   .nav-links a{padding:12px 0;border-bottom:1px solid var(--linha);}
+  .nav-links a.so-menu{display:block;}
   .menu-btn{display:block;}
   .btn-topo{display:none;}
   .citacao{padding:34px 26px;}
 }
 @media(max-width:560px){
   .grade-opcoes,.prazo-chips,.grade-2{grid-template-columns:1fr;}
+  .hero-fotos{padding:0 0 40px 22px;}
+  .foto-grande{border-radius:24px;}
+  .selo-nota{right:12px;top:14px;padding:10px 14px;}
+  .selo-nota b{font-size:1.3rem;}
   .etapa{padding:18px;}
   .hero{padding:54px 0 74px;}
   .card-prem,.card-final{width:74vw;}
@@ -722,12 +738,11 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
     </button>
     <nav class="nav-links" id="navLinks">
       <a href="#modelos">Modelos</a>
-      <a href="#galeria">Fotos reais</a>
       <a href="catalogo-premium.html">Catálogo Premium</a>
-      <a href="#pedido">Fazer pedido</a>
       <a href="#avaliacoes">Avaliações</a>
-      <a href="#guardados">Guardados</a>
       <a href="#sobre">Sobre</a>
+      <a href="#pedido" class="so-menu">Fazer pedido</a>
+      <a href="#guardados" class="so-menu">Guardados</a>
     </nav>
     <a class="btn-topo" href="#pedido">Montar meu pedido</a>
   </div>
@@ -740,11 +755,11 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
     <div class="wrap hero-grid">
       <div>
         <span class="rotulo">Ateliê em Fortaleza-CE</span>
-        <h1>Cetim que <em>brilha</em> na cor que você escolher.</h1>
-        <p class="lede">Cada touca é cortada, costurada e revisada à mão. Você escolhe o modelo, as cores e — a novidade — <strong>até que dia precisa dela</strong>. Se for urgente, é só marcar como prioridade.</p>
+        <h1>Cetim feito à mão, pronto <em>quando você precisar</em>.</h1>
+        <p class="lede">Toucas e xuxinhas costuradas peça por peça no ateliê, aqui em Fortaleza. Você escolhe o modelo e a cor, diz <strong>até que dia precisa</strong> — e se for para uma data apertada, é só marcar como prioridade.</p>
         <div class="hero-ctas">
           <a href="#pedido" class="btn-1 cetim">Montar meu pedido</a>
-          <a href="#modelos" class="btn-2">Ver os modelos</a>
+          <a href="#galeria" class="btn-2">Ver as peças</a>
         </div>
         <div class="selos">
           <div class="selo">
@@ -766,16 +781,20 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
         </div>
       </div>
 
-      <div class="cartao-preview">
-        <div class="topo"><span>sua touca</span><span id="rotuloHero">simples</span></div>
-        <svg class="peca" id="pecaHero" viewBox="0 0 200 200" role="img" aria-label="Pré-visualização da touca na cor escolhida"></svg>
-        <div class="mini-tipos" id="miniTipos">
-          <button type="button" data-tipo="simples" aria-pressed="true">Simples</button>
-          <button type="button" data-tipo="dupla" aria-pressed="false">Dupla cor</button>
-          <button type="button" data-tipo="xuxinha" aria-pressed="false">Xuxinha</button>
+      <div class="hero-fotos">
+        <figure class="foto-grande cetim" id="heroFotoA">
+          <img class="camada ativa" src="" alt="Touca de cetim feita à mão no ateliê Toque de Mãe">
+          <img class="camada" src="" alt="" aria-hidden="true">
+        </figure>
+        <figure class="foto-pequena" id="heroFotoB">
+          <img class="camada ativa" src="" alt="Outra touca de cetim feita à mão no ateliê">
+          <img class="camada" src="" alt="" aria-hidden="true">
+        </figure>
+        <div class="selo-nota" id="seloNota" hidden>
+          <b id="seloNotaValor">0,0</b>
+          <span class="estrelas" id="seloNotaEstrelas"></span>
+          <small id="seloNotaTexto"></small>
         </div>
-        <div class="mini-cores amostras" id="miniCores"></div>
-        <p class="dica">Toque numa cor para ver como fica. A escolha vai junto pro formulário.</p>
       </div>
     </div>
   </section>
@@ -1198,6 +1217,7 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
         <a href="catalogo-premium.html">Catálogo Premium</a>
         <a href="#pedido">Fazer pedido</a>
         <a href="#avaliacoes">Avaliações</a>
+        <a href="#guardados">Guardados</a>
       </div>
       <div>
         <h4>Falar com a gente</h4>
@@ -1453,10 +1473,7 @@ function desenharPeca(alvo, pre){
 }
 
 function redesenhar(){
-  desenharPeca(document.getElementById("pecaHero"), "h");
   desenharPeca(document.getElementById("pecaForm"), "f");
-  document.getElementById("rotuloHero").textContent =
-    estado.tipo==="dupla" ? "dupla cor" : estado.tipo==="xuxinha" ? "xuxinha" : "simples";
 }
 
 /* ---------------- estado ---------------- */
@@ -1491,12 +1508,11 @@ function marcarAmostra(container,nome){
 
 const elCoresP = document.getElementById("coresPrincipais");
 const elCoresS = document.getElementById("coresSecundarias");
-const elMiniCores = document.getElementById("miniCores");
 
 function escolherCor1(c){
   estado.cor=c.nome; estado.corHex=c.hex;
   document.getElementById("corLivre").value="";
-  marcarAmostra(elCoresP,c.nome); marcarAmostra(elMiniCores,c.nome);
+  marcarAmostra(elCoresP,c.nome);
   redesenhar(); atualizarResumo();
 }
 function escolherCor2(c){
@@ -1506,11 +1522,10 @@ function escolherCor2(c){
 }
 montarAmostras(elCoresP, escolherCor1);
 montarAmostras(elCoresS, escolherCor2);
-montarAmostras(elMiniCores, escolherCor1);
 
 document.getElementById("corLivre").addEventListener("input",e=>{
   const v=e.target.value.trim();
-  if(v){ estado.cor=v; estado.corHex=null; marcarAmostra(elCoresP,null); marcarAmostra(elMiniCores,null); }
+  if(v){ estado.cor=v; estado.corHex=null; marcarAmostra(elCoresP,null); }
   else { estado.cor=null; }
   redesenhar(); atualizarResumo();
 });
@@ -1524,15 +1539,11 @@ function definirTipo(tipo){
     o.classList.toggle("marcada",m);
     o.querySelector("input").checked=m;
   });
-  document.querySelectorAll("#miniTipos button").forEach(b=>{
-    b.setAttribute("aria-pressed", String(b.dataset.tipo===tipo));
-  });
   document.getElementById("etapaCor2").style.display = tipo==="dupla" ? "block" : "none";
   document.getElementById("extraCor").textContent = tipo==="dupla" ? "(cor de fora)" : "";
   redesenhar(); atualizarResumo();
 }
 gradeTipos.querySelectorAll(".opcao").forEach(o=>o.addEventListener("click",()=>definirTipo(o.dataset.tipo)));
-document.querySelectorAll("#miniTipos button").forEach(b=>b.addEventListener("click",()=>definirTipo(b.dataset.tipo)));
 document.querySelectorAll(".escolher").forEach(b=>b.addEventListener("click",()=>{
   definirTipo(b.dataset.tipo);
   document.getElementById("pedido").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1884,6 +1895,45 @@ document.getElementById("formPedido").addEventListener("submit",e=>{
   ok("Pedido aberto no WhatsApp! É só tocar em enviar na conversa.");
 });
 
+/* ---------------- fotos do topo ----------------
+   Troque TROCA_FOTOS_MS para mudar o ritmo:
+   6000 = 6 segundos, 10000 = 10 segundos.
+------------------------------------------------ */
+const TROCA_FOTOS_MS = 6000;
+const FOTOS_GRANDE  = [0, 2, 4];   // posições dentro de GALERIA
+const FOTOS_PEQUENA = [5, 1, 7];
+
+function trocador(idFigura, indices, atraso){
+  const fig=document.getElementById(idFigura);
+  if(!fig) return;
+  const camadas=fig.querySelectorAll(".camada");
+  let atual=0;
+  camadas[0].src=GALERIA[indices[0]];
+
+  if(indices.length<2) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function proxima(){
+    if(document.hidden) return;
+    const seguinte=(atual+1)%indices.length;
+    const deCima=fig.querySelector(".camada.ativa");
+    const deBaixo=[...camadas].find(c=>c!==deCima);
+    const pronta=new Image();
+    pronta.onload=()=>{
+      deBaixo.src=pronta.src;
+      deBaixo.classList.add("ativa");
+      deCima.classList.remove("ativa");
+      atual=seguinte;
+    };
+    pronta.src=GALERIA[indices[seguinte]];
+  }
+  setTimeout(()=>{ proxima(); setInterval(proxima, TROCA_FOTOS_MS); }, atraso);
+}
+/* a pequena troca no meio do intervalo da grande, para as duas
+   nunca mudarem ao mesmo tempo */
+trocador("heroFotoA", FOTOS_GRANDE,  TROCA_FOTOS_MS);
+trocador("heroFotoB", FOTOS_PEQUENA, TROCA_FOTOS_MS*1.5);
+
 /* ---------------- galeria + caixa de luz ---------------- */
 const grid=document.getElementById("galeriaGrid");
 GALERIA.forEach((src,i)=>{
@@ -2126,8 +2176,20 @@ function renderNo(container, lista){
     imgLuz.src=img.src; caixaLuz.classList.add("aberta"); document.body.style.overflow="hidden";
   }));
 }
+function atualizarSeloTopo(lista){
+  const selo=document.getElementById("seloNota");
+  if(!selo) return;
+  if(lista.length < 3){ selo.hidden=true; return; }   // só mostra quando já tem histórico
+  const media=lista.reduce((s,a)=>s+a.nota,0)/lista.length;
+  document.getElementById("seloNotaValor").textContent=media.toFixed(1).replace(".",",");
+  document.getElementById("seloNotaEstrelas").innerHTML=
+    estrelasHTML(Math.round(media)).replace(/^<span[^>]*>/,"").replace(/<\/span>$/,"");
+  document.getElementById("seloNotaTexto").textContent=lista.length+" avaliações";
+  selo.hidden=false;
+}
 function atualizarMedia(lista){
   const geral=document.getElementById("notaGeral");
+  atualizarSeloTopo(lista);
   if(!lista.length){ geral.style.display="none"; return; }
   geral.style.display="";
   const media = lista.reduce((s,a)=>s+a.nota,0)/lista.length;
@@ -2168,6 +2230,7 @@ async function carregarAvaliacoes(){
   }
   cacheAvaliacoes=(data||[]).map(a=>Object.assign({},a,{fotos:Array.isArray(a.fotos)?a.fotos:[]}));
 
+  atualizarSeloTopo(cacheAvaliacoes);
   if(!cacheAvaliacoes.length){
     geral.style.display="none";
     mural.innerHTML='<div class="mural-vazio"><p>Ainda não há avaliações por aqui. Se você já recebeu a sua touca, sua opinião ajuda muito quem está em dúvida.</p><a href="#formAvaliacao" class="btn-1">Ser a primeira a avaliar</a></div>';

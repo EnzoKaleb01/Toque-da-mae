@@ -678,6 +678,24 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
 .acoes-card{display:flex;flex-direction:column;gap:10px;}
 .acoes-card .btn-1,.acoes-card .btn-2{width:100%;padding:13px 20px;font-size:0.88rem;}
 .dica-modal{font-size:0.79rem;color:var(--tinta-suave);line-height:1.5;margin:14px 0 0;}
+.passos-publicar{
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--linha);
+}
+.passos-publicar h4{
+  font-family:'Archivo',sans-serif;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--ameixa);margin:0 0 12px;font-weight:600;
+}
+.passos-publicar ol{margin:0 0 16px;padding-left:0;list-style:none;counter-reset:pp;}
+.passos-publicar li{
+  counter-increment:pp;position:relative;padding-left:32px;margin-bottom:11px;
+  font-size:0.86rem;line-height:1.5;color:var(--tinta);
+}
+.passos-publicar li::before{
+  content:counter(pp);position:absolute;left:0;top:1px;
+  width:21px;height:21px;border-radius:50%;background:var(--rosa-claro);color:var(--ameixa-esc);
+  font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.passos-publicar .btn-2{width:100%;padding:12px 20px;font-size:0.86rem;}
 
 @media(max-width:960px){
   .mural{grid-template-columns:1fr;}
@@ -1243,11 +1261,16 @@ footer{background:var(--noite);color:rgba(247,242,244,0.62);padding:64px 0 34px;
           </div>
 
           <div class="acoes-card">
-            <button type="button" class="btn-1 cetim" id="btnCompartilhar">Compartilhar</button>
+            <button type="button" class="btn-1 cetim" id="btnCompartilhar">Publicar no story</button>
             <button type="button" class="btn-2" id="btnBaixarCard">Baixar imagem</button>
-            <a class="btn-2" href="https://www.instagram.com/toquedemaetoucas" target="_blank" rel="noopener">Abrir o Instagram</a>
           </div>
-          <p class="dica-modal">No celular, "Compartilhar" abre direto a lista de apps com o Instagram. No computador, baixe a imagem e publique pelo celular.</p>
+
+          <div class="passos-publicar" id="passosPublicar" hidden>
+            <h4 id="tituloPassos">Falta pouco</h4>
+            <ol id="listaPassos"></ol>
+            <a class="btn-2" id="linkInstagram" href="https://www.instagram.com/toquedemaetoucas" target="_blank" rel="noopener">Abrir o Instagram</a>
+            <p class="dica-modal" id="dicaPassos"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -2499,6 +2522,7 @@ function abrirCard(aval){
   cardEstado.aval=aval;
   modalCard.classList.add("aberto");
   document.body.style.overflow="hidden";
+  atualizarBotaoPublicar();
   desenharCard();
 }
 function fecharCard(){ modalCard.classList.remove("aberto"); document.body.style.overflow=""; }
@@ -2514,34 +2538,112 @@ document.querySelectorAll("#temasCard .tema").forEach(b=>b.addEventListener("cli
 document.querySelectorAll("#formatosCard button").forEach(b=>b.addEventListener("click",()=>{
   cardEstado.formato=b.dataset.formato;
   document.querySelectorAll("#formatosCard button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  atualizarBotaoPublicar();
   desenharCard();
 }));
 document.getElementById("arrobaCliente").addEventListener("input",e=>{
   cardEstado.arroba=e.target.value.trim(); desenharCard();
 });
 
-function nomeArquivoCard(){
-  return "toque-de-mae-avaliacao-"+cardEstado.formato+".png";
+function nomeArquivoCard(){ return "toque-de-mae-avaliacao-"+cardEstado.formato+".png"; }
+function ehCelular(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
+function rotuloFormato(){ return cardEstado.formato==="story" ? "story" : "feed"; }
+
+const btnCompartilhar=document.getElementById("btnCompartilhar");
+const painelPassos=document.getElementById("passosPublicar");
+const tituloPassos=document.getElementById("tituloPassos");
+const listaPassos=document.getElementById("listaPassos");
+const linkInstagram=document.getElementById("linkInstagram");
+const dicaPassos=document.getElementById("dicaPassos");
+
+/* O Instagram não deixa um site publicar sozinho: quem posta é o app.
+   Então o botão manda a imagem já no formato certo e explica, passo a
+   passo, onde tocar dentro do Instagram para cair no story ou no feed. */
+function atualizarBotaoPublicar(){
+  btnCompartilhar.textContent = "Publicar no "+rotuloFormato();
+  painelPassos.hidden = true;
 }
-document.getElementById("btnBaixarCard").addEventListener("click",()=>{
-  tela.toBlob(b=>{
-    const url=URL.createObjectURL(b);
-    const a=document.createElement("a"); a.href=url; a.download=nomeArquivoCard();
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
-  },"image/png");
+function mostrarPassos(modo){
+  const story = cardEstado.formato==="story";
+  const destino = story ? "Story" : "Feed";
+  let passos;
+
+  if(modo==="compartilhado"){
+    tituloPassos.textContent = "No Instagram, escolha "+destino;
+    passos = story
+      ? ["Na lista que abriu, toque em Instagram.",
+         "Escolha Stories (e não Feed) — a imagem já está no tamanho 9:16.",
+         "Marque @toquedemaetoucas antes de publicar, se quiser aparecer no nosso perfil."]
+      : ["Na lista que abriu, toque em Instagram.",
+         "Escolha Feed (e não Stories) — a imagem já está quadrada, sem cortes.",
+         "Marque @toquedemaetoucas na legenda, se quiser aparecer no nosso perfil."];
+    dicaPassos.textContent = "Se o Instagram não apareceu na lista, use o botão Baixar imagem e publique pela galeria.";
+  } else if(ehCelular()){
+    tituloPassos.textContent = "Imagem salva no aparelho";
+    passos = story
+      ? ["A imagem foi baixada para a sua galeria.",
+         "Toque em Abrir o Instagram — vai direto na câmera de stories.",
+         "Deslize para cima, escolha a imagem baixada e publique."]
+      : ["A imagem foi baixada para a sua galeria.",
+         "Toque em Abrir o Instagram e crie uma publicação nova.",
+         "Escolha a imagem baixada na galeria e publique no feed."];
+    dicaPassos.textContent = "Nome do arquivo: "+nomeArquivoCard();
+  } else {
+    tituloPassos.textContent = "Publique pelo celular";
+    passos = ["A imagem foi baixada para o computador.",
+              "Mande o arquivo para o seu celular (WhatsApp, e-mail ou nuvem).",
+              story ? "No celular, abra o Instagram e crie um story com essa imagem."
+                    : "No celular, abra o Instagram e crie uma publicação com essa imagem."];
+    dicaPassos.textContent = "O Instagram só aceita publicar pelo aplicativo, por isso esse caminho.";
+  }
+
+  listaPassos.innerHTML = passos.map(p=>"<li>"+p+"</li>").join("");
+  linkInstagram.textContent = story ? "Abrir a câmera de stories" : "Abrir o Instagram";
+  linkInstagram.href = ehCelular()
+    ? (story ? "instagram://story-camera" : "instagram://camera")
+    : "https://www.instagram.com/toquedemaetoucas";
+  linkInstagram.target = ehCelular() ? "_self" : "_blank";
+  painelPassos.hidden = false;
+  painelPassos.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function baixarCard(){
+  return new Promise(ok=>{
+    tela.toBlob(b=>{
+      const url=URL.createObjectURL(b);
+      const a=document.createElement("a"); a.href=url; a.download=nomeArquivoCard();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+      ok();
+    },"image/png");
+  });
+}
+
+document.getElementById("btnBaixarCard").addEventListener("click", async ()=>{
+  await baixarCard();
+  mostrarPassos("baixado");
 });
-document.getElementById("btnCompartilhar").addEventListener("click",()=>{
+
+btnCompartilhar.addEventListener("click",()=>{
   tela.toBlob(async b=>{
     const arquivo=new File([b], nomeArquivoCard(), {type:"image/png"});
     if(navigator.canShare && navigator.canShare({files:[arquivo]})){
       try{
-        await navigator.share({ files:[arquivo], title:"Minha touca da Toque de Mãe",
-          text:"Minha avaliação da Toque de Mãe — @toquedemaetoucas" });
+        await navigator.share({
+          files:[arquivo],
+          title:"Minha touca da Toque de Mãe",
+          text: cardEstado.formato==="story"
+            ? "Minha avaliação da Toque de Mãe — @toquedemaetoucas"
+            : "Minha touca de cetim da Toque de Mãe — @toquedemaetoucas"
+        });
+        mostrarPassos("compartilhado");
         return;
-      }catch(e){ if(e && e.name==="AbortError") return; }
+      }catch(e){
+        if(e && e.name==="AbortError") return;
+      }
     }
-    document.getElementById("btnBaixarCard").click();
+    await baixarCard();
+    mostrarPassos("baixado");
   },"image/png");
 });
 

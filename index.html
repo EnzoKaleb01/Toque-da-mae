@@ -1848,8 +1848,8 @@ renderHistorico();
    painel do Supabase (SQL Editor). Se quiser um projeto só
    para este site, troque as duas constantes abaixo.
    ========================================================= */
-const SUPABASE_URL = 'https://gjjkpqpqoovlfnrmnpol.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_DNe3DOu9246_vmBdAmPmiQ_DRqyES06';
+const SUPABASE_URL = 'https://lwczufewpptvcxyyybcp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_jx3ObiHYNQlTsNauipuHeA_XGBgn9d8';
 const TABELA = 'avaliacoes_toque';
 
 /* Aviso no celular quando chega avaliação nova — app ntfy.sh, de graça
@@ -1867,8 +1867,12 @@ function avisarNovaAvaliacao(nome, nota, comentario){
 }
 
 let sb = null;
-try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
-catch(err){ console.warn("Supabase não carregou:", err); }
+if(!window.supabase || !window.supabase.createClient){
+  console.warn("A biblioteca do Supabase não carregou. Confira sua conexão ou bloqueadores de script.");
+} else {
+  try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
+  catch(err){ console.warn("Não consegui iniciar o Supabase:", err); }
+}
 
 const MAX_FOTOS = 3;
 const PREVIA_AVALIACOES = 6;

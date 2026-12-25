@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Nuvella</title>
+<meta name="description" content="Painel interno de pedidos da Nuvella: pedidos do site, planilha, faturamento, agenda de entregas e boletos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F6DDE2'/%3E%3Cpath d='M32 14c-12 0-18 11-18 20 0 8 7 13 18 13s18-5 18-13c0-9-6-20-18-20z' fill='%239C3D66'/%3E%3Cellipse cx='32' cy='31' rx='7' ry='6' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PAINEL NUVELLA — visual
+   Fundo branco, detalhes em rosa-claro, mesma tipografia do site
+   (Bodoni Moda nos títulos, Archivo no resto).
+   ========================================================= */
+:root{
+  --fundo:#FFFFFF;
+  --superficie:#FFFFFF;
+  --rosa-50:#FDF4F6;      /* fundos de destaque bem suaves */
+  --rosa-100:#F9E6EB;
+  --rosa-200:#F6DDE2;     /* rosa-claro do site */
+  --rosa-300:#E7AFB9;
+  --rosa-forte:#9C3D66;   /* ação principal (contraste AA no branco) */
+  --rosa-forte-esc:#7B2E50;
+  --serie-1:#9C3D66;      /* gráfico: concluído  (validado p/ daltonismo) */
+  --serie-2:#E2849F;      /* gráfico: em aberto */
+  --tinta:#2A1F26;
+  --tinta-suave:#6E6169;
+  --linha:#EFE3E7;
+  --linha-forte:#E2D0D6;
+  --ok:#2F7D5B;      --ok-fundo:#E8F4EE;
+  --atraso:#B42318;  --atraso-fundo:#FDECEA;
+  --andamento:#0E6B72; --andamento-fundo:#E5F2F3;
+  --cancelado:#6B6168; --cancelado-fundo:#F1EEF0;
+  --r-lg:16px; --r-md:12px; --r-sm:8px;
+  --sombra:0 1px 2px rgba(42,31,38,.04), 0 8px 24px -16px rgba(124,46,80,.25);
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px;
+  --lateral:248px;
+  --rapido:180ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--fundo);color:var(--tinta);font-size:15px;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--rosa-forte)}
+svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.oculto{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--rosa-forte);outline-offset:2px;border-radius:6px}
+
+/* ---------- botões e campos ---------- */
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:var(--s2);padding:10px 16px;border-radius:999px;font-weight:600;font-size:.9rem;transition:background var(--rapido),border-color var(--rapido),transform var(--rapido);white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--rosa-forte);color:#fff}
+.btn-pri:hover{background:var(--rosa-forte-esc)}
+.btn-sec{background:#fff;border:1px solid var(--linha-forte);color:var(--tinta)}
+.btn-sec:hover{border-color:var(--rosa-300);background:var(--rosa-50)}
+.btn-fan{color:var(--tinta-suave);padding:8px 10px}
+.btn-fan:hover{color:var(--rosa-forte);background:var(--rosa-50)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-mini{padding:6px 12px;font-size:.82rem}
+label.campo{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:600;color:var(--tinta)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=datetime-local],input[type=month],input[type=search],select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--linha-forte);border-radius:var(--r-sm);background:#fff;font-weight:400;font-size:.92rem;transition:border-color var(--rapido),box-shadow var(--rapido)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rosa-forte);box-shadow:0 0 0 3px var(--rosa-100)}
+textarea{resize:vertical;min-height:72px}
+.ajuda{font-size:.8rem;color:var(--tinta-suave);font-weight:400}
+.grade-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.grade-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.grade-2>*,.grade-3>*,label.campo,label.campo>*{min-width:0}
+@media (max-width:640px){.grade-2,.grade-3{grid-template-columns:1fr}}
+
+/* ---------- login ---------- */
+#telaLogin{min-height:100vh;display:grid;place-items:center;padding:var(--s4) var(--s3);background:
+  radial-gradient(900px 500px at 85% -10%,var(--rosa-100),transparent 60%),
+  radial-gradient(700px 400px at -10% 110%,var(--rosa-50),transparent 60%),#fff}
+.cartao-login{width:100%;max-width:400px;background:#fff;border:1px solid var(--linha);border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--sombra)}
+.cartao-login h1{font-size:1.9rem;margin:var(--s3) 0 var(--s1)}
+.cartao-login p{color:var(--tinta-suave);margin-bottom:var(--s4)}
+.cartao-login form{display:flex;flex-direction:column;gap:var(--s3)}
+.cartao-login .btn{justify-content:center;width:100%;padding:12px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca .selo{width:38px;height:38px;border-radius:50%;background:var(--rosa-200);display:grid;place-items:center}
+.marca .selo svg{width:24px;height:24px}
+.marca b{font-family:'Bodoni Moda',serif;font-size:1.15rem;font-weight:600;display:block;line-height:1.1}
+.marca small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
+
+/* ---------- layout do app ---------- */
+.app{display:grid;grid-template-columns:var(--lateral) 1fr;min-height:100vh}
+.lateral{position:sticky;top:0;height:100vh;border-right:1px solid var(--linha);background:#fff;display:flex;flex-direction:column;padding:var(--s4) var(--s3);gap:var(--s4);z-index:30}
+.lateral nav{display:flex;flex-direction:column;gap:2px}
+.lateral nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--tinta-suave);font-weight:500;font-size:.92rem;transition:background var(--rapido),color var(--rapido)}
+.lateral nav a:hover{background:var(--rosa-50);color:var(--tinta)}
+.lateral nav a[aria-current=page]{background:var(--rosa-200);color:var(--rosa-forte-esc);font-weight:600}
+.lateral nav a .cont{margin-left:auto;background:var(--atraso);color:#fff;font-size:.7rem;font-weight:700;border-radius:999px;padding:1px 7px}
+.lateral .rodape{margin-top:auto;border-top:1px solid var(--linha);padding-top:var(--s3);display:flex;align-items:center;gap:10px}
+.lateral .rodape .quem{flex:1;min-width:0}
+.lateral .rodape .quem b{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lateral .rodape .quem small{color:var(--tinta-suave);font-size:.76rem;text-transform:capitalize}
+.conteudo{min-width:0;display:flex;flex-direction:column}
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s5)}
+.topo h1{font-size:1.55rem;flex:1}
+.topo .menu-btn{display:none}
+main{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);max-width:1320px;width:100%}
+main>section{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.faixa-demo{background:var(--rosa-200);color:var(--rosa-forte-esc);text-align:center;font-size:.84rem;font-weight:600;padding:8px var(--s3)}
+@media (max-width:960px){
+  .app{grid-template-columns:1fr}
+  .lateral{position:fixed;left:0;top:0;bottom:0;width:min(84vw,280px);transform:translateX(-102%);transition:transform 220ms ease;box-shadow:var(--sombra)}
+  .lateral.aberta{transform:none}
+  .topo{padding:12px var(--s3)}
+  .topo .menu-btn{display:inline-flex}
+  .topo h1{font-size:1.3rem}
+  main{padding:var(--s3)}
+  .veu{position:fixed;inset:0;background:rgba(42,31,38,.3);z-index:25}
+}
+
+/* ---------- cartões ---------- */
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:var(--r-lg);padding:var(--s4);box-shadow:var(--sombra);min-width:0}
+.cartao>header{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s3);flex-wrap:wrap}
+.cartao>header h2{font-size:1.2rem;flex:1}
+.cartao>header .sub{color:var(--tinta-suave);font-size:.84rem;width:100%;margin-top:-10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}}
+.kpi{padding:var(--s4) var(--s4) var(--s3)}
+.kpi .rot{font-size:.8rem;color:var(--tinta-suave);font-weight:600;display:flex;align-items:center;gap:8px}
+.kpi .rot .pino{width:8px;height:8px;border-radius:50%;background:var(--rosa-300)}
+.kpi .val{font-family:'Bodoni Moda',serif;font-size:2rem;font-weight:600;margin:6px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .comp{font-size:.8rem;color:var(--tinta-suave)}
+.kpi .comp b{font-weight:700}
+.kpi .comp .sobe{color:var(--ok)} .kpi .comp .desce{color:var(--atraso)}
+.kpi.alerta{background:var(--atraso-fundo);border-color:#F6CFCB}
+.duas{display:grid;grid-template-columns:1.7fr 1fr;gap:var(--s3);align-items:start}
+@media (max-width:1100px){.duas{grid-template-columns:1fr}}
+
+/* ---------- etiquetas de status ---------- */
+.etq{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.etq svg{width:14px;height:14px}
+.etq.em_andamento{background:var(--andamento-fundo);color:var(--andamento)}
+.etq.atrasado{background:var(--atraso-fundo);color:var(--atraso)}
+.etq.concluido{background:var(--ok-fundo);color:var(--ok)}
+.etq.cancelado{background:var(--cancelado-fundo);color:var(--cancelado)}
+.etq.novo{background:#F9E7EB;color:#8A3A5C}
+.etq.pronto{background:#EEEBFA;color:#4A3B93}
+select.status-sel.pronto{background-color:#EEEBFA;color:#4A3B93}
+.lista-opinioes{display:flex;flex-direction:column;gap:12px}
+.opiniao{border:1px solid var(--rosa-100);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:8px}
+.opiniao.escondida{opacity:.6;background:var(--rosa-50)}
+.topo-op{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.estrelas-op{color:#C08A2E;margin-left:auto;letter-spacing:2px}
+.acoes-op{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.etq.enviado{background:#FDF3E1;color:#8A5A12}
+.etqs{display:flex;flex-wrap:wrap;gap:4px}
+.alerta-txt{color:var(--atraso)!important;font-weight:600}
+.aviso-txt{color:#8A5A12;font-weight:600}
+.prod-cel{display:flex;align-items:center;gap:12px;min-width:200px}
+.miniatura{width:44px;height:54px;border-radius:8px;object-fit:cover;flex:none;background:var(--rosa-50);display:grid;place-items:center;color:var(--rosa-forte-esc)}
+.estoque-ctl{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.estoque-ctl b{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.foto-campo{display:flex;gap:var(--s3);align-items:flex-start}
+.foto-previa{width:96px;height:120px;object-fit:cover;border-radius:var(--r-md);background:var(--rosa-50);flex:none}
+.btn.perigo{color:var(--atraso);margin-right:auto}
+.etq.neutra{background:var(--rosa-100);color:var(--rosa-forte-esc)}
+select.status-sel{width:auto;padding:5px 28px 5px 10px;border-radius:999px;font-size:.8rem;font-weight:600;border-color:transparent;cursor:pointer}
+select.status-sel.em_andamento{background-color:var(--andamento-fundo);color:var(--andamento)}
+select.status-sel.atrasado{background-color:var(--atraso-fundo);color:var(--atraso)}
+select.status-sel.concluido{background-color:var(--ok-fundo);color:var(--ok)}
+select.status-sel.novo{background-color:#F9E7EB;color:#8A3A5C}
+select.status-sel.enviado{background-color:#FDF3E1;color:#8A5A12}
+select.status-sel.cancelado{background-color:var(--cancelado-fundo);color:var(--cancelado)}
+
+/* ---------- barras de status ---------- */
+.lista-status{display:flex;flex-direction:column;gap:14px}
+.lista-status .l{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:12px;font-size:.88rem}
+.lista-status .trilho{height:10px;background:var(--rosa-50);border-radius:999px;overflow:hidden}
+.lista-status .trilho i{display:block;height:100%;border-radius:999px;transition:width 400ms ease}
+.lista-status .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- filtros ---------- */
+.filtros{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--linha-forte);background:#fff;font-size:.85rem;font-weight:500;color:var(--tinta-suave);transition:all var(--rapido)}
+.chip:hover{border-color:var(--rosa-300)}
+.chip[aria-pressed=true]{background:var(--rosa-200);border-color:var(--rosa-300);color:var(--rosa-forte-esc);font-weight:600}
+.chip .n{font-size:.75rem;opacity:.8}
+.busca{position:relative;flex:1;min-width:200px;max-width:340px}
+.busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tinta-suave)}
+.busca input{padding-left:38px;border-radius:999px}
+.filtros select{width:auto;border-radius:999px;padding:8px 14px}
+.empurra{margin-left:auto}
+
+/* ---------- tabelas ---------- */
+.tabela-wrap{overflow-x:auto;margin:0 calc(var(--s4) * -1);padding:0 var(--s4)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-suave);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+th button{font-weight:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;display:inline-flex;gap:4px;align-items:center}
+td{padding:12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+tbody tr{transition:background var(--rapido)}
+tbody tr:hover{background:var(--rosa-50)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .forte{font-weight:600}
+td .fraco{color:var(--tinta-suave);font-size:.82rem}
+.linha-click{cursor:pointer}
+.prio{display:inline-flex;color:var(--atraso);vertical-align:-3px}
+.paginacao{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);font-size:.85rem;color:var(--tinta-suave)}
+
+/* ---------- planilha (tela e impressão) ---------- */
+.planilha-cabeca{display:flex;align-items:flex-end;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
+.planilha-cabeca .titulo{flex:1;min-width:200px}
+.planilha-cabeca h2{font-size:1.5rem}
+.planilha-cabeca p{color:var(--tinta-suave);font-size:.85rem}
+table.planilha{border:1px solid var(--linha);border-radius:var(--r-md);overflow:hidden;border-collapse:separate;border-spacing:0}
+table.planilha thead th{background:var(--rosa-200);color:var(--rosa-forte-esc);border-bottom:0}
+table.planilha tbody tr:nth-child(even){background:var(--rosa-50)}
+table.planilha tbody tr:hover{background:var(--rosa-100)}
+table.planilha td{border-bottom:1px solid var(--linha);white-space:nowrap}
+table.planilha tfoot td{background:#fff;font-weight:700;border-top:2px solid var(--rosa-300);border-bottom:0}
+table.planilha .n-pedido{font-weight:700;color:var(--rosa-forte-esc)}
+
+/* ---------- gráfico ---------- */
+.grafico{position:relative;height:320px}
+.legenda{display:flex;gap:var(--s3);font-size:.82rem;color:var(--tinta-suave);margin-bottom:var(--s2);flex-wrap:wrap}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ---------- listas ---------- */
+.lista{display:flex;flex-direction:column}
+.lista .item{display:flex;align-items:center;gap:var(--s3);padding:12px 0;border-bottom:1px solid var(--linha)}
+.lista .item:last-child{border-bottom:0}
+.lista .data{width:52px;flex:none;text-align:center;border-radius:10px;background:var(--rosa-50);padding:6px 0;line-height:1.1}
+.lista .data b{display:block;font-family:'Bodoni Moda',serif;font-size:1.25rem}
+.lista .data small{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-suave)}
+.lista .meio{flex:1;min-width:0}
+.lista .meio b{display:block;font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista .meio span{font-size:.8rem;color:var(--tinta-suave)}
+
+/* ---------- estados: carregando / vazio / erro ---------- */
+.esqueleto{background:linear-gradient(90deg,var(--rosa-50) 0%,var(--rosa-100) 50%,var(--rosa-50) 100%);background-size:200% 100%;animation:brilho 1.2s infinite linear;border-radius:var(--r-sm)}
+@keyframes brilho{to{background-position:-200% 0}}
+.vazio{text-align:center;padding:var(--s6) var(--s3);color:var(--tinta-suave)}
+.vazio .bola{width:56px;height:56px;border-radius:50%;background:var(--rosa-100);display:grid;place-items:center;margin:0 auto var(--s3);color:var(--rosa-forte)}
+.vazio b{display:block;color:var(--tinta);font-size:1rem;margin-bottom:4px}
+.vazio .btn{margin-top:var(--s3)}
+.erro-bloco{background:var(--atraso-fundo);color:var(--atraso);border-radius:var(--r-md);padding:var(--s3);font-size:.9rem;display:flex;gap:var(--s2);align-items:flex-start}
+
+/* ---------- modal e gaveta ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;color:var(--tinta);margin:auto}
+dialog::backdrop{background:rgba(42,31,38,.35);backdrop-filter:blur(2px)}
+.modal{width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;margin:auto;background:#fff;border-radius:var(--r-lg);box-shadow:0 30px 80px -30px rgba(42,31,38,.45)}
+dialog.gaveta{margin:0 0 0 auto;height:100vh;max-height:100vh}
+dialog.gaveta .modal{width:min(520px,100vw);height:100vh;max-height:100vh;border-radius:0}
+.modal header{display:flex;align-items:center;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3);border-bottom:1px solid var(--linha);position:sticky;top:0;background:#fff;z-index:1}
+.modal header h2{font-size:1.3rem;flex:1}
+.modal .corpo{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.modal footer{display:flex;gap:var(--s2);justify-content:flex-end;padding:var(--s3) var(--s4) var(--s4);flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--linha)}
+.item-linha{display:grid;grid-template-columns:1.4fr 1fr 1fr 70px auto;gap:var(--s2);align-items:end;padding:var(--s3);background:var(--rosa-50);border-radius:var(--r-md)}
+@media (max-width:640px){.item-linha{grid-template-columns:1fr 1fr}}
+.total-previa{display:flex;justify-content:space-between;align-items:baseline;padding:var(--s3);border-top:1px dashed var(--linha-forte)}
+.total-previa b{font-family:'Bodoni Moda',serif;font-size:1.6rem}
+.det{display:grid;grid-template-columns:120px 1fr;gap:10px var(--s3);font-size:.9rem}
+.det dt{color:var(--tinta-suave)}
+.det dd{font-weight:500;word-break:break-word}
+.bloco-rosa{background:var(--rosa-50);border-radius:var(--r-md);padding:var(--s3)}
+.mini-tabela td,.mini-tabela th{padding:8px 6px}
+.check{display:flex;gap:10px;align-items:center;font-size:.9rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--rosa-forte)}
+
+/* ---------- avisos (toast) ---------- */
+.avisos{position:fixed;right:var(--s3);bottom:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:100;max-width:min(380px,calc(100vw - 32px))}
+.aviso{background:var(--tinta);color:#fff;padding:12px 16px;border-radius:var(--r-md);font-size:.88rem;box-shadow:var(--sombra);display:flex;gap:10px;align-items:flex-start;animation:entra 200ms ease}
+.aviso.erro{background:var(--atraso)}
+.aviso.novo{background:var(--rosa-forte)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- agenda ---------- */
+.conexao{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.conexao .ponto{width:10px;height:10px;border-radius:50%;background:var(--cancelado)}
+.conexao .ponto.on{background:var(--ok)}
+.conexao .txt{flex:1;min-width:200px}
+.dia-agenda{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rosa-forte);font-weight:700;margin:var(--s3) 0 4px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- impressão: só a planilha ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .lateral,.topo,.faixa-demo,.avisos,.nao-imprime,.filtros{display:none!important}
+  .app{display:block}
+  main{padding:0;max-width:none}
+  main>section:not(.imprimindo){display:none!important}
+  .cartao{border:0;box-shadow:none;padding:0}
+  table.planilha thead th{background:#F6DDE2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.planilha tbody tr:nth-child(even){background:#FDF4F6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tabela-wrap{overflow:visible;margin:0;padding:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="telaLogin" class="oculto">
+  <div class="cartao-login">
+    <div class="marca">
+      <span class="selo"><svg viewBox="0 0 40 40"><path d="M20 6C11 6 7 15 7 22c0 6 5 10 13 10s13-4 13-10C33 15 29 6 20 6z" fill="#9C3D66"/><ellipse cx="20" cy="20" rx="5.5" ry="4.5" fill="#fff"/></svg></span>
+      <span><b>Nuvella</b><small>Painel de pedidos</small></span>
+    </div>
+    <h1>Bem-vinda de volta</h1>
+    <p>Entre com o e-mail e a senha cadastrados no painel.</p>
+    <form id="formLogin" novalidate>
+      <label class="campo">E-mail
+        <input type="email" id="loginEmail" autocomplete="username" required>
+      </label>
+      <label class="campo">Senha
+        <input type="password" id="loginSenha" autocomplete="current-password" required minlength="6">
+      </label>
+      <button class="btn btn-pri" type="submit" id="btnEntrar">Entrar</button>
+      <div class="erro-bloco oculto" id="loginErro" role="alert"></div>
+      <p class="ajuda" style="margin:0">Quer só conhecer o painel? <a href="?demo">Abrir com dados de exemplo</a>.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="oculto">
+  <div class="faixa-demo oculto" id="faixaDemo">Modo demonstração: todos os pedidos e clientes abaixo são de exemplo. Nada é gravado.</div>
+  <div class="app">
+    <aside class="lateral" id="lateral" aria-label="Menu do painel">
+      <div class="marca">
+        <span class="selo"><svg viewBox="0 0 40 40"><path d="M20 6C11 6 7 15 7 22c0 6 5 10 13 10s13-4 13-10C33 15 29 6 20 6z" fill="#9C3D66"/><ellipse cx="20" cy="20" rx="5.5" ry="4.5" fill="#fff"/></svg></span>
+        <span><b>Nuvella</b><small>Painel</small></span>
+      </div>
+      <nav id="menu"></nav>
+      <div class="rodape">
+        <div class="quem"><b id="quemNome">—</b><small id="quemPapel"></small></div>
+        <button class="btn btn-fan" id="btnSair" title="Sair" aria-label="Sair do painel"></button>
+      </div>
+    </aside>
+    <div class="veu oculto" id="veu"></div>
+
+    <div class="conteudo">
+      <div class="topo">
+        <button class="btn btn-fan menu-btn" id="btnMenu" aria-label="Abrir menu" aria-expanded="false"></button>
+        <h1 id="tituloTela">Visão geral</h1>
+        <button class="btn btn-pri" id="btnNovoPedido"></button>
+      </div>
+
+      <main id="principal">
+        <section data-tela="visao" aria-labelledby="tituloTela"></section>
+        <section data-tela="pedidos" class="oculto"></section>
+        <section data-tela="planilha" class="oculto"></section>
+        <section data-tela="clientes" class="oculto"></section>
+        <section data-tela="produtos" class="oculto"></section>
+        <section data-tela="opinioes" class="oculto"></section>
+        <section data-tela="agenda" class="oculto"></section>
+        <section data-tela="boletos" class="oculto"></section>
+      </main>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg"><div class="modal" id="dlgConteudo"></div></dialog>
+<dialog id="gaveta" class="gaveta"><div class="modal" id="gavetaConteudo"></div></dialog>
+<div class="avisos" id="avisos" aria-live="polite"></div>
+
+<!-- Bibliotecas (versões fixas) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="config.js"></script>
+<script src="../catalogo-base.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /painel/
+Sitemap: https://enzokaleb01.github.io/Toque-da-mae/sitemap.xml

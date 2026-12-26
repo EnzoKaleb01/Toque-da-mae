@@ -73,7 +73,18 @@ window.CATALOGO_BASE = [
    "Azul sereno",
    "Cinza",
    "Preto",
-   "Branco"
+   "Branco",
+   "Pink",
+   "Pérola",
+   "Chocolate",
+   "Caramelo",
+   "Turquesa",
+   "Pêssego",
+   "Prata",
+   "Marinho",
+   "Azul céu",
+   "Esmeralda",
+   "Champanhe"
   ],
   "modelos": [
    "Padrão",
@@ -109,7 +120,18 @@ window.CATALOGO_BASE = [
    "Azul sereno",
    "Cinza",
    "Preto",
-   "Branco"
+   "Branco",
+   "Pink",
+   "Pérola",
+   "Chocolate",
+   "Caramelo",
+   "Turquesa",
+   "Pêssego",
+   "Prata",
+   "Marinho",
+   "Azul céu",
+   "Esmeralda",
+   "Champanhe"
   ],
   "modelos": [],
   "duas_cores": false,
@@ -124,7 +146,7 @@ window.CATALOGO_BASE = [
   "preco_atacado": null,
   "atacado_min": 10,
   "categoria": "kits",
-  "descricao": "Touca Simples e Xuxinha na mesma cor. Um presente pronto para quem cuida do cabelo. [TROCAR] confirme o preço do kit.",
+  "descricao": "Touca de cetim com xuxinhas combinando. Um presente pronto para quem cuida do cabelo.",
   "estoque": 10,
   "foto_url": "img/galeria-1.webp",
   "cores": [
@@ -142,7 +164,18 @@ window.CATALOGO_BASE = [
    "Azul sereno",
    "Cinza",
    "Preto",
-   "Branco"
+   "Branco",
+   "Pink",
+   "Pérola",
+   "Chocolate",
+   "Caramelo",
+   "Turquesa",
+   "Pêssego",
+   "Prata",
+   "Marinho",
+   "Azul céu",
+   "Esmeralda",
+   "Champanhe"
   ],
   "modelos": [
    "Padrão",

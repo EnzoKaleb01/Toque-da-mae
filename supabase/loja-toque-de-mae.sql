@@ -137,7 +137,7 @@ from (values
   ('simples','Touca Simples',10.00,12.00,'simples','Touca de cetim costurada à mão, com elástico macio que não marca a testa. Protege os cachos e o alisado durante a noite e evita o frizz. Escolha a cor que combina com você.',20,'img/touca-simples.webp',true,array['Padrão','G (cabelo volumoso)'],false,true,1),
   ('dupla','Touca Faixa Dupla Cor',20.00,12.00,'faixa','Touca de cetim com faixa e forro em uma segunda cor. Você escolhe as duas cores e monta a combinação do seu jeito. Acabamento reforçado e elástico confortável.',20,'img/touca-dupla.webp',true,array['Padrão','G (cabelo volumoso)'],true,true,2),
   ('xuxinha','Xuxinha de Cetim',3.00,null,'acessorios','Xuxinha de cetim que prende sem quebrar nem marcar o cabelo. Ótima para o dia a dia e para dormir com o cabelo preso.',40,'img/xuxinha.webp',true,array[]::text[],false,true,3),
-  ('kit-touca-xuxinha','Kit Touca + Xuxinha',12.00,null,'kits','Touca Simples e Xuxinha na mesma cor. Um presente pronto para quem cuida do cabelo. [TROCAR] confirme o preço do kit.',10,'img/galeria-1.webp',true,array['Padrão','G (cabelo volumoso)'],false,false,4),
+  ('kit-touca-xuxinha','Kit Touca + Xuxinha',12.00,null,'kits','Touca de cetim com xuxinhas combinando. Um presente pronto para quem cuida do cabelo.',10,'img/galeria-1.webp',true,array['Padrão','G (cabelo volumoso)'],false,false,4),
   ('premium-nude-nude','Premium Nude & Nude',20.00,null,'premium','Touca de cetim nude por fora e por dentro. Discreta e elegante, combina com qualquer look.',8,'img/premium-1.webp',false,array['Padrão','G (cabelo volumoso)'],false,false,10),
   ('premium-lilas-lilas','Premium Lilás & Lilás',20.00,null,'premium','Touca toda em cetim lilás, delicada e cheia de brilho.',8,'img/premium-2.webp',false,array['Padrão','G (cabelo volumoso)'],false,false,11),
   ('premium-rosa-lilas','Premium Rosa & Lilás',20.00,null,'premium','Cetim rosa por fora com faixa lilás. Uma combinação suave e feminina.',8,'img/premium-3.webp',false,array['Padrão','G (cabelo volumoso)'],false,true,12),
@@ -163,12 +163,15 @@ on conflict (codigo) do update set
   ordem     = case when public.produtos.ordem = 100 then excluded.ordem else public.produtos.ordem end,
   estoque   = case when public.produtos.estoque = 0 then excluded.estoque else public.produtos.estoque end;
 
--- cores novas da touca simples (artes Nuvella de 25/12); só acrescenta as que faltam
+-- cores novas das artes Nuvella (25/12): touca simples, faixa, xuxinha e kit; só acrescenta as que faltam
 update public.produtos p
    set cores = p.cores || coalesce((select array_agg(c order by o)
                  from unnest(array['Pink','Pérola','Chocolate','Caramelo','Turquesa','Pêssego','Prata','Marinho','Azul céu','Esmeralda','Champanhe']) with ordinality as t(c, o)
                 where not (c = any(p.cores))), '{}')
- where p.codigo = 'simples';
+ where p.codigo in ('simples','dupla','xuxinha','kit-touca-xuxinha');
+
+update public.produtos set descricao = 'Touca de cetim com xuxinhas combinando. Um presente pronto para quem cuida do cabelo.'
+ where codigo = 'kit-touca-xuxinha' and descricao like '%[TROCAR]%';
 
 -- o produto genérico "premium" do painel antigo dá lugar às 13 combinações
 update public.produtos set ativo = false, categoria = coalesce(categoria,'premium')

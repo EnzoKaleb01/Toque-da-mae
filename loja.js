@@ -46,6 +46,7 @@
   /* ícones SVG (traço estilo Lucide) */
   const ICONES = {
     x: ["M18 6 6 18", "m6 6 12 12"],
+    seta: ["M5 12h14", "m12 5 7 7-7 7"],
     zap: ["M7.9 20A9 9 0 1 0 4 16.1L2 22z"],
     sacola: ["M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z", "M3 6h18", "M16 10a4 4 0 0 1-8 0"],
     check: ["M20 6 9 17l-5-5"],
@@ -185,30 +186,42 @@
 
   /* vitrine da página inicial: abas + trilho que desliza.
      Cada arte abre o produto já com as cores da foto escolhidas. */
-  const ABAS = [["mais", "Mais vendidos"], ["dia", "Dia a dia"], ["premium", "Premium"]];
+  const ABAS = [["mais", "Mais vendidos"], ["dia", "Dia a dia"], ["premium", "Premium"], ["xux", "Xuxinhas"]];
   const V = "img/vitrine/";
+  const look = (codigo, n, legenda, cor, cor2) => ({ codigo, foto: V + n + ".webp", legenda, cor, cor2 });
   const LOOKS = {
     mais: [
-      { codigo: "dupla", foto: V + "faixa-1.webp", legenda: "Marrom e nude", cor: "Marrom", cor2: "Nude" },
-      { codigo: "dupla", foto: V + "faixa-2.webp", legenda: "Lilás e rosa", cor: "Lilás", cor2: "Rosa bebê" },
-      { codigo: "dupla", foto: V + "faixa-3.webp", legenda: "Preto e azul petróleo", cor: "Preto", cor2: "Petróleo" },
-      { codigo: "dupla", foto: V + "faixa-4.webp", legenda: "Preto e rosa", cor: "Preto", cor2: "Rosa bebê" },
-      { codigo: "dupla", foto: V + "faixa-5.webp", legenda: "Azul petróleo", cor: "Petróleo", cor2: "Preto" }
+      look("dupla", "faixa-1", "Marrom e nude", "Marrom", "Nude"),
+      look("dupla", "faixa-2", "Lilás ou rosa", "Lilás", "Pink"),
+      look("dupla", "faixa-3", "Roxo ou lilás", "Roxo", "Pink"),
+      look("dupla", "faixa-4", "Roxo ou rosa", "Roxo", "Pink"),
+      look("dupla", "faixa-5", "Petróleo ou preto", "Petróleo", "Petróleo"),
+      look("dupla", "faixa-6", "Preto e turquesa", "Preto", "Turquesa")
     ],
     dia: [
-      { codigo: "simples", foto: V + "simples-1.webp", legenda: "Pink ou pérola", cor: "Pink" },
-      { codigo: "simples", foto: V + "simples-2.webp", legenda: "Chocolate ou caramelo", cor: "Chocolate" },
-      { codigo: "simples", foto: V + "simples-3.webp", legenda: "Turquesa ou pêssego", cor: "Turquesa" },
-      { codigo: "simples", foto: V + "simples-4.webp", legenda: "Preto ou prata", cor: "Preto" },
-      { codigo: "simples", foto: V + "simples-5.webp", legenda: "Marinho ou azul céu", cor: "Marinho" },
-      { codigo: "simples", foto: V + "simples-6.webp", legenda: "Esmeralda ou champanhe", cor: "Esmeralda" },
-      { codigo: "simples", foto: V + "simples-7.webp", legenda: "Lilás ou rosa", cor: "Lilás" },
-      { codigo: "simples", foto: V + "simples-8.webp", legenda: "Vinho ou nude", cor: "Vinho" }
+      look("simples", "simples-1", "Pink ou pérola", "Pink"),
+      look("simples", "simples-2", "Chocolate ou caramelo", "Chocolate"),
+      look("simples", "simples-3", "Turquesa ou pêssego", "Turquesa"),
+      look("simples", "simples-4", "Preto ou prata", "Preto"),
+      look("simples", "simples-5", "Marinho ou azul céu", "Marinho"),
+      look("simples", "simples-6", "Esmeralda ou champanhe", "Esmeralda"),
+      look("simples", "simples-7", "Lilás ou rosa", "Lilás"),
+      look("simples", "simples-8", "Vinho ou nude", "Vinho")
     ],
     premium: [
-      { codigo: "kit-touca-xuxinha", foto: V + "combo-1.webp", legenda: "Rosa bebê", cor: "Rosa bebê" },
-      { codigo: "kit-touca-xuxinha", foto: V + "combo-2.webp", legenda: "Nude", cor: "Nude" },
-      { codigo: "kit-touca-xuxinha", foto: V + "combo-3.webp", legenda: "Lilás", cor: "Lilás" }
+      look("kit-touca-xuxinha", "combo-1", "Rosa", "Rosa bebê"),
+      look("kit-touca-xuxinha", "combo-2", "Vinho e nude", "Vinho"),
+      look("kit-touca-xuxinha", "combo-3", "Lilás e roxo", "Lilás"),
+      look("kit-touca-xuxinha", "combo-4", "Preto e prata", "Preto"),
+      look("kit-touca-xuxinha", "combo-5", "Petróleo e prata", "Petróleo"),
+      look("kit-touca-xuxinha", "combo-6", "Esmeralda e champanhe", "Esmeralda")
+    ],
+    xux: [
+      look("xuxinha", "xuxinha-1", "Caramelo, preto ou chocolate", "Caramelo"),
+      look("xuxinha", "xuxinha-2", "Rosa, vinho ou nude", "Rosa bebê"),
+      look("xuxinha", "xuxinha-3", "Lilás, pink ou pêssego", "Lilás"),
+      look("xuxinha", "xuxinha-4", "Esmeralda, champanhe ou pérola", "Esmeralda"),
+      look("xuxinha", "xuxinha-5", "Azul céu, marinho ou prata", "Azul céu")
     ]
   };
   let abaAtual = "mais";
@@ -216,7 +229,7 @@
     const cards = LOOKS[abaAtual].map((l) => [produtos.find((p) => p.codigo === l.codigo), l]).filter(([p]) => p).map(([p, l]) => card(p, l));
     // se o produto saiu do catálogo, mostra o que houver da categoria
     if (cards.length) return cards;
-    const cat = { mais: "faixa", dia: "simples", premium: "kits" }[abaAtual];
+    const cat = { mais: "faixa", dia: "simples", premium: "kits", xux: "acessorios" }[abaAtual];
     return produtos.filter((p) => p.categoria === cat).map((p) => card(p));
   }
   function renderMais() {
@@ -240,20 +253,166 @@
   function corDoTopo() { document.body.classList.toggle("abre-topo", window.scrollY < 80); }
   window.addEventListener("scroll", corDoTopo, { passive: true });
 
+  const CAPAS = { simples: "simples-1", faixa: "faixa-1", premium: "faixa-3", acessorios: "xuxinha-2", kits: "combo-1", duplas: "simples-8" };
   function renderCats() {
     const g = $("#gradeCats"); g.replaceChildren();
     const rod = $("#linksCats"); rod.replaceChildren();
+    const seta = () => h("span", { class: "seta", "aria-hidden": "true" }, icone("seta"));
     for (const c of CATEGORIAS) {
       const qtd = produtos.filter((p) => p.categoria === c.id).length;
-      const vazio = qtd === 0;
-      const foto = c.capa ? c.foto : (produtos.find((p) => p.categoria === c.id) || {}).foto_url || c.foto;
-      g.append(h("button", {
-        class: "colecao c-" + c.id, type: "button", "aria-disabled": vazio ? "true" : null,
-        onclick: () => { if (vazio) { avisar("Toucas duplas chegam em breve."); return; } escolherCat(c.id, true); }
-      }, h("img", { src: foto, alt: "", loading: "lazy", width: 1000, height: 1250 }),
-        h("div", null, h("b", null, c.nome), h("span", null, vazio ? "Em breve" : c.texto + " · " + qtd + (qtd === 1 ? " produto" : " produtos")))));
-      if (!vazio) rod.append(h("li", null, h("a", { href: "#loja", onclick: () => { filtro.cat = c.id; } }, c.nome)));
+      if (!qtd) continue;   // categoria sem produto não aparece (ex.: toucas duplas)
+      g.append(h("button", { class: "colecao", type: "button", onclick: () => escolherCat(c.id, true) },
+        h("span", { class: "capa" }, h("img", { src: V + (CAPAS[c.id] || "simples-1") + ".webp", alt: "", loading: "lazy", width: 1000, height: 1250 })),
+        h("span", { class: "info" }, h("span", null, h("b", null, c.nome), h("small", null, c.texto + " · " + qtd + (qtd === 1 ? " produto" : " produtos"))), seta())));
+      rod.append(h("li", null, h("a", { href: "#loja", onclick: () => { filtro.cat = c.id; } }, c.nome)));
     }
+    // último card leva para o "Monte a sua"
+    g.append(h("a", { class: "colecao monte-card", href: "#monte" },
+      h("span", { class: "capa" }, desenhoPeca("faixa", corHex("Roxo"), corHex("Pink")), h("em", null, "Do seu jeito")),
+      h("span", { class: "info" }, h("span", null, h("b", null, "Monte a sua"), h("small", null, "Escolha as cores da touca, da faixa ou da xuxinha")), seta())));
+  }
+
+  /* ---------- "Monte a sua": desenho em SVG que muda de cor na hora ---------- */
+  function sv(tag, attrs, ...filhos) {
+    const el = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+    for (const f of filhos.flat()) if (f) el.append(f);
+    return el;
+  }
+  // contorno franzido: raio que oscila em volta do centro (200,200)
+  function franzido(rBase, amp, ondas, fase = 0, passo = 2) {
+    let d = "";
+    for (let g = 0; g <= 360; g += passo) {
+      const t = g * Math.PI / 180;
+      const r = rBase + amp * Math.sin(ondas * t + fase) + amp * 0.35 * Math.sin((ondas * 2 + 3) * t + fase * 2);
+      d += (g ? "L" : "M") + (200 + r * Math.cos(t)).toFixed(1) + " " + (200 + r * Math.sin(t)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  // dobras do cetim: cunhas claras e escuras do raio interno até a borda
+  function dobras(rIn, rOut, n, fase, larg) {
+    const g = sv("g");
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2 + fase, w = larg * (0.7 + 0.6 * ((i * 37) % 10) / 10);
+      const p = (a, r) => (200 + r * Math.cos(a)).toFixed(1) + " " + (200 + r * Math.sin(a)).toFixed(1);
+      const escura = i % 2 === 0;
+      g.append(sv("path", { d: "M" + p(t, rIn) + "L" + p(t - w, rOut) + "L" + p(t + w * 0.4, rOut) + "Z",
+        fill: escura ? "#000" : "#fff", opacity: escura ? 0.2 : 0.16 }));
+    }
+    return g;
+  }
+  let idDesenho = 0;
+  function desenhoPeca(tipo, c1, c2) {
+    const id = "m" + (++idDesenho);
+    const defs = sv("defs", null,
+      sv("radialGradient", { id: id + "brilho", cx: "38%", cy: "30%", r: "75%" },
+        sv("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": ".55" }),
+        sv("stop", { offset: ".45", "stop-color": "#fff", "stop-opacity": "0" }),
+        sv("stop", { offset: "1", "stop-color": "#000", "stop-opacity": ".38" })),
+      sv("radialGradient", { id: id + "fundo", cx: "50%", cy: "50%", r: "50%" },
+        sv("stop", { offset: ".55", "stop-color": "#000", "stop-opacity": ".28" }),
+        sv("stop", { offset: "1", "stop-color": "#000", "stop-opacity": "0" })),
+      sv("filter", { id: id + "sombra", x: "-30%", y: "-30%", width: "160%", height: "160%" }, sv("feGaussianBlur", { stdDeviation: "9" })),
+      sv("filter", { id: id + "macio", x: "-10%", y: "-10%", width: "120%", height: "120%" }, sv("feGaussianBlur", { stdDeviation: "2.2" })),
+      sv("filter", { id: id + "luz", x: "-50%", y: "-50%", width: "200%", height: "200%" }, sv("feGaussianBlur", { stdDeviation: "8" })));
+    const s = sv("svg", { viewBox: "-10 -10 420 420", "aria-hidden": "true", class: "desenho", overflow: "visible" }, defs);
+    const macio = (g) => { g.setAttribute("filter", "url(#" + id + "macio)"); return g; };
+    const brilho = "url(#" + id + "brilho)";
+    if (tipo === "xuxinha") {
+      const anel = franzido(160, 9, 9) + franzido(60, 3, 9, 1).replace(/^M/, "M");
+      s.append(sv("ellipse", { cx: 212, cy: 222, rx: 165, ry: 160, fill: "#3a1a24", opacity: ".25", filter: "url(#" + id + "sombra)" }));
+      const clip = sv("clipPath", { id: id + "anel" }, sv("path", { d: anel, "fill-rule": "evenodd", "clip-rule": "evenodd" }));
+      defs.append(clip);
+      const g = sv("g", { "clip-path": "url(#" + id + "anel)" },
+        sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: c1 }),
+        macio(dobras(40, 190, 22, 0.1, 0.13)),
+        sv("circle", { cx: 200, cy: 200, r: 110, fill: "none", stroke: "#000", "stroke-opacity": ".16", "stroke-width": 26 }),
+        sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: brilho }));
+      s.append(g);
+      return s;
+    }
+    s.append(sv("ellipse", { cx: 208, cy: 214, rx: 176, ry: 172, fill: "#3a1a24", opacity: ".25", filter: "url(#" + id + "sombra)" }));
+    defs.append(sv("clipPath", { id: id + "corpo" }, sv("path", { d: franzido(176, 7, 18) })));
+    s.append(sv("g", { "clip-path": "url(#" + id + "corpo)" },
+      sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: c1 }),
+      macio(dobras(70, 200, 30, 0, 0.1)),
+      sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: brilho })));
+    const meio = tipo === "faixa" ? c2 : c1;
+    if (tipo === "faixa") {
+      defs.append(sv("clipPath", { id: id + "faixa" }, sv("path", { d: franzido(122, 4, 34, 0.5) })));
+      s.append(sv("g", { "clip-path": "url(#" + id + "faixa)" },
+        sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: c2 }),
+        macio(dobras(80, 130, 40, 0.2, 0.05)),
+        sv("circle", { cx: 200, cy: 200, r: 122, fill: "none", stroke: "#000", "stroke-opacity": ".22", "stroke-width": 6 }),
+        sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: brilho })));
+    }
+    // abertura (forro) com franzido do elástico
+    defs.append(sv("clipPath", { id: id + "meio" }, sv("path", { d: franzido(86, 3, 30, 1) })));
+    s.append(sv("g", { "clip-path": "url(#" + id + "meio)" },
+      sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: meio }),
+      sv("rect", { x: 0, y: 0, width: 400, height: 400, fill: "url(#" + id + "fundo)" }),
+      sv("ellipse", { cx: 182, cy: 178, rx: 44, ry: 26, fill: "#fff", opacity: ".32", filter: "url(#" + id + "luz)", transform: "rotate(-25 182 178)" }),
+      sv("circle", { cx: 200, cy: 200, r: 86, fill: "none", stroke: "#000", "stroke-opacity": ".3", "stroke-width": 8 })));
+    return s;
+  }
+
+  const TIPOS_MONTE = [
+    { id: "simples", codigo: "simples", nome: "Touca simples", partes: [["cor", "Cor da touca"]] },
+    { id: "faixa", codigo: "dupla", nome: "Touca com faixa", partes: [["cor", "Cor da touca"], ["cor2", "Cor da faixa"]] },
+    { id: "xuxinha", codigo: "xuxinha", nome: "Xuxinha", partes: [["cor", "Cor da xuxinha"]] }
+  ];
+  const monte = { tipo: "faixa", cor: "Roxo", cor2: "Pink", modelo: null, qtd: 1 };
+  function renderMonte() {
+    const caixa = $("#monteOpcoes"), palco = $("#monteDesenho");
+    if (!caixa || !palco) return;
+    const tipos = TIPOS_MONTE.filter((t) => produtos.some((p) => p.codigo === t.codigo && p.cores.length));
+    if (!tipos.length) { $("#monte").hidden = true; return; }
+    if (!tipos.some((t) => t.id === monte.tipo)) monte.tipo = tipos[0].id;
+    const tipo = tipos.find((t) => t.id === monte.tipo);
+    const p = produtos.find((x) => x.codigo === tipo.codigo);
+    if (!p.cores.includes(monte.cor)) monte.cor = p.cores[0];
+    if (!p.cores.includes(monte.cor2)) monte.cor2 = p.cores[1] || p.cores[0];
+    if (!p.modelos.includes(monte.modelo)) monte.modelo = p.modelos[0] || null;
+    const livre = () => Math.max(0, p.estoque - noCarrinho(p.codigo));
+    if (monte.qtd > livre()) monte.qtd = Math.max(1, livre());
+
+    const resumo = () => tipo.nome + (tipo.id === "faixa" ? ", touca " + monte.cor + " com faixa " + monte.cor2 : ", cor " + monte.cor);
+    palco.replaceChildren(desenhoPeca(tipo.id, corHex(monte.cor), corHex(monte.cor2)));
+    palco.setAttribute("aria-label", "Desenho da " + resumo());
+    $("#monteLegenda").textContent = resumo();
+
+    const unit = p.preco_atacado !== null && monte.qtd >= p.atacado_min ? Math.min(p.preco_atacado, p.preco) : p.preco;
+    caixa.replaceChildren(...[
+      h("div", { class: "monte-tipos", role: "radiogroup", "aria-label": "Peça" }, tipos.map((t) => h("button", {
+        class: "chip", type: "button", role: "radio", "aria-checked": String(t.id === monte.tipo), "aria-pressed": String(t.id === monte.tipo),
+        onclick: () => { monte.tipo = t.id; renderMonte(); }
+      }, t.nome))),
+      ...tipo.partes.map(([chave, titulo]) => h("div", { class: "monte-grupo" },
+        h("p", { class: "opcao-tit" }, titulo, h("span", null, monte[chave])),
+        h("div", { class: "amostras", role: "radiogroup", "aria-label": titulo }, p.cores.map((c) => h("button", {
+          class: "amostra", type: "button", role: "radio", style: { background: corHex(c) }, title: c, "aria-label": c,
+          "aria-checked": String(monte[chave] === c), "aria-pressed": String(monte[chave] === c),
+          onclick: () => { monte[chave] = c; renderMonte(); }
+        }))))),
+      p.modelos.length > 1 ? h("div", { class: "monte-grupo" }, h("p", { class: "opcao-tit" }, "Modelo"),
+        h("div", { class: "modelos" }, p.modelos.map((md) => h("button", { class: "chip", type: "button", "aria-pressed": String(monte.modelo === md),
+          onclick: () => { monte.modelo = md; renderMonte(); } }, md)))) : null,
+      h("div", { class: "monte-fim" },
+        h("div", { class: "qtd" },
+          h("button", { type: "button", "aria-label": "Diminuir", onclick: () => { monte.qtd = Math.max(1, monte.qtd - 1); renderMonte(); } }, "−"),
+          h("output", { "aria-live": "polite" }, String(monte.qtd)),
+          h("button", { type: "button", "aria-label": "Aumentar", onclick: () => { if (monte.qtd < livre()) { monte.qtd++; renderMonte(); } else avisar("Só temos " + livre() + " disponíveis."); } }, "+")),
+        h("p", { class: "preco" }, brl(unit * monte.qtd))),
+      h("div", { class: "acoes" },
+        h("button", { class: "btn btn-pri btn-cheio", type: "button", disabled: livre() <= 0 ? true : null, onclick: () => {
+          if (livre() <= 0) return;
+          adicionar(p, { cor: monte.cor, cor2: p.duas_cores ? monte.cor2 : null, modelo: monte.modelo, qtd: monte.qtd });
+          avisar(monte.qtd + "× " + p.nome + " no carrinho"); renderMonte();
+        } }, icone("sacola"), livre() <= 0 ? "Indisponível" : "Adicionar ao carrinho"),
+        h("a", { class: "btn btn-zap btn-cheio", target: "_blank", rel: "noopener",
+          href: zapLink("Olá! Montei no site: " + resumo() + (monte.modelo ? ", modelo " + monte.modelo : "") + ", " + monte.qtd + " un. Valor: " + brl(unit * monte.qtd) + ".") },
+          icone("zap"), "Pedir pelo WhatsApp"))
+    ].filter(Boolean));
   }
 
   function renderChips() {
@@ -317,7 +476,7 @@
   function renderTudo() {
     const min = Math.min(...produtos.filter((p) => p.categoria !== "acessorios").map((p) => p.preco));
     if (isFinite(min)) $("#precoMinimo").textContent = brl(min);
-    renderMais(); renderCats(); renderChips(); renderLoja();
+    renderMais(); renderCats(); renderMonte(); renderChips(); renderLoja();
     document.dispatchEvent(new Event("produtos-prontos"));
   }
 
@@ -337,7 +496,7 @@
       for (let i = 0; i < 2; i++) {
         g.append(h("figure", { class: "depo vazio-depo" },
           h("div", { class: "estrelas", "aria-hidden": "true" }, [1, 2, 3, 4, 5].map(estrela)),
-          h("blockquote", null, "[TROCAR] As opiniões que as clientes enviam pelo formulário ao lado aparecem aqui."),
+          h("blockquote", null, "Ainda não temos opiniões publicadas. Comprou com a gente? Conte como foi no formulário ao lado."),
           h("footer", null, h("b", null, "Nome da cliente"), " · cidade")));
       }
       return;
@@ -455,8 +614,8 @@
     const sel = { cor: p.cores[0] || null, cor2: p.duas_cores ? (p.cores[1] || p.cores[0] || null) : null, modelo: p.modelos[0] || null, qtd: 1 };
     if (look && p.cores.includes(look.cor)) sel.cor = look.cor;
     if (look && p.duas_cores && p.cores.includes(look.cor2)) sel.cor2 = look.cor2;
-    // na compra fica a foto da touca separada; as artes ficam só na vitrine do início
-    const fotos = [p.foto_url];
+    // aberto pela vitrine: mostra a mesma arte do card; pela página de produtos: a foto da touca
+    const fotos = [look ? look.foto : p.foto_url];
     const fotoGrande = h("img", { src: fotos[0], alt: p.nome });
     const livre = () => Math.max(0, p.estoque - noCarrinho(p.codigo));
 

@@ -18,12 +18,15 @@ Loja virtual completa: catálogo com fotos, cores, modelos e estoque, carrinho, 
 | `supabase/loja-toque-de-mae.sql` | Banco completo: tabelas, RLS, estoque, funções e bucket de fotos |
 | `supabase/functions/` | Edge Functions do Google Agenda e Drive (as mesmas de novembro, atualizadas) |
 
-## Como colocar no ar (3 passos)
+## Como colocar no ar (4 passos)
 
 1. **Banco:** no Supabase (projeto `lwczufewpptvcxyyybcp`), abra *SQL Editor*, cole `supabase/loja-toque-de-mae.sql` e rode (**rode de novo agora**, ele traz as opiniões, o status Pronto e o pagamento na hora ou na entrega). Pode rodar de novo sem perder nada: ele atualiza o banco de novembro, troca o status "atrasado" por "em andamento" e cadastra os 17 produtos sem apagar o que você já mudou.
 2. **Login do painel:** em *Authentication > Users* crie o seu usuário. Depois rode no SQL Editor:
    `update public.perfis set papel = 'admin' where id = (select id from auth.users where email = 'SEU-EMAIL');`
-3. **Publicar:** suba a pasta inteira no GitHub Pages ou no Netlify Drop. A loja fica em `/` e o painel em `/painel/`.
+3. **Publicar no GitHub Pages:** no repositório, abra *Settings > Pages*, em *Source* escolha *Deploy from a branch*, branch `main`, pasta `/ (root)` e salve. Em 1 ou 2 minutos a loja fica em `https://enzokaleb01.github.io/Toque-da-mae/` e o painel em `/painel/`.
+4. **Endereço do site no Supabase:** em *Authentication > URL Configuration*, coloque o endereço acima em *Site URL* (e o domínio próprio, se tiver), para o login do painel funcionar.
+
+Domínio próprio depois: troque o endereço em `canonical`, `og:url`, `og:image` e no JSON-LD do `index.html`, e em `robots.txt` e `sitemap.xml`.
 
 Para ver sem banco: abra `index.html?demo` e `painel/index.html?demo`.
 
@@ -38,19 +41,23 @@ Para ver sem banco: abra `index.html?demo` e `painel/index.html?demo`.
 
 Status no painel: Novo pedido, Em produção, Pronto, Enviado, Concluído e Cancelado. Mudar o status no painel muda o que a cliente vê no acompanhamento. Cancelar devolve o estoque; reabrir baixa de novo. "Atrasado" virou um aviso automático (prazo vencido em pedido novo ou em andamento) e tem filtro próprio.
 
+## Monte a sua
+
+Na página inicial, a cliente escolhe touca simples, touca com faixa ou xuxinha, pega as cores e vê um desenho da peça mudar na hora. O pedido entra no carrinho como o produto normal (`simples`, `dupla` ou `xuxinha`) com as cores escolhidas. As cores da paleta são as cores cadastradas em cada produto no painel.
+
 ## Itens para trocar [TROCAR]
 
 - **Instagram:** o site ainda aponta para @toquedemaetoucas. Troque `INSTAGRAM` em `config.js` pelo @ da Nuvella.
 - **Pasta de boletos no Drive:** continua "Toque de Mãe — Boletos" (o nome está na Edge Function `google`; mude lá e publique de novo se quiser outro nome).
 - **Fotos de pessoas** (`modelo-abertura`, `pessoa-marrom`, `pessoa-vinho`, `pessoa-perola`, `cena-duo`): vieram de referências do Pinterest e são só exemplo. Troque por fotos próprias, ou com licença, antes de publicar. Basta salvar por cima com o mesmo nome.
-- **Preço e foto do Kit Touca + Xuxinha** (pus R$ 12,00 e uma foto da galeria).
+- **Preço do combo Touca + Xuxinha** (está R$ 12,00; as artes mostram touca com duas xuxinhas).
 - **Estoque real** de cada produto (pus 20 nas simples e faixa, 40 nas xuxinhas, 10 nos kits e 8 em cada premium).
 - **Modelos/tamanhos** (pus "Padrão" e "G (cabelo volumoso)").
-- **Toucas duplas:** a categoria existe, mas está sem produto e aparece como "Em breve". É só cadastrar no painel.
+- **Toucas duplas:** a categoria existe, mas está sem produto, então não aparece no site. É só cadastrar no painel.
 - **WhatsApp** (85 9682-2257), **endereço do ateliê** e **horário** em `config.js`.
-- **Domínio** nas tags `canonical`, `og:url` e `og:image` e no JSON-LD do `index.html`, e o **CNPJ** no rodapé.
-- **Texto "Sobre a loja"** (a história do ateliê) e os números 100% / 15 / 10+.
-- **Opiniões:** a cliente deixa nota e comentário no site; aparecem só o primeiro nome e a cidade. Na aba **Opiniões** do painel você esconde ou apaga qualquer uma. Enquanto não houver, a loja mostra espaços marcados [TROCAR], nunca opiniões inventadas.
+- **CNPJ** no rodapé (há um comentário no lugar).
+- **Texto "Sobre a loja"** (a história do ateliê) e os números 100% / 15 / 10+. O lembrete fica escondido no site (classe `nota-trocar`).
+- **Opiniões:** a cliente deixa nota e comentário no site; aparecem só o primeiro nome e a cidade. Na aba **Opiniões** do painel você esconde ou apaga qualquer uma. Enquanto não houver, a loja mostra um convite para a primeira opinião, nunca opiniões inventadas.
 - **Pixel da Meta e Google Analytics:** há um comentário no `<head>` para colar os códigos.
 
 ## Segurança
